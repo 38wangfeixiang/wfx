@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - Darling in the FRANXX 专属空间</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b8b;
+            --secondary-color: #ff4757;
+            --dark-bg: #1a1a2e;
+            --light-bg: rgba(255, 255, 255, 0.08);
+            --text-color: #f8f9fa;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 页面背景图 - 替换为指定的哈希命名图片 */
+        body {
+            background: url('92081babe8af532e0744439154cde43e.jpg') no-repeat center center fixed;
+            background-size: cover;
+            background-color: #1a1a2e;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            position: relative;
+        }
+
+        /* 背景遮罩层，提升文字可读性 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.85);
+            z-index: -1;
+        }
+
+        /* 导航栏 */
+        nav {
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 顶部banner */
+        .banner {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;
+            background: rgba(26, 26, 46, 0.5);
+        }
+
+        .banner-title {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInUp 2s ease;
+        }
+
+        .banner-title h1 {
+            font-size: 5rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(255, 107, 139, 0.8);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .banner-title p {
+            font-size: 1.5rem;
+            color: #f8f9fa;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 通用卡片样式 */
+        .card {
+            background: var(--light-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 107, 139, 0.3);
+            box-shadow: var(--shadow);
+            animation: fadeIn 1.5s ease;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(255, 107, 139, 0.2);
+            padding-bottom: 15px;
+        }
+
+        /* 角色介绍 - 替换为指定的jpeg图片并优化显示 */
+        .character-intro {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .character-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            background: #1a1a2e;
+        }
+
+        .character-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .character-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .character-info {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .character-info p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 139, 0.2);
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* 经典语录 */
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .quote-text {
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .quote-mark {
+            color: var(--primary-color);
+            opacity: 0.3;
+            font-size: 3rem;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+        }
+
+        /* 图片画廊 - 修复：显示2张图片 + 图片完全显示 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr) !important; /* 固定2列显示 */
+            gap: 20px !important; /* 保留间距 */
+        }
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            height: 400px !important; /* 足够高度显示完整图片 */
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: #16213e;
+        }
+        .gallery-item img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important; /* 改为contain，图片完全显示不裁剪 */
+            object-position: center center !important;
+            background: #16213e; /* 图片周围背景色，适配透明图片 */
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05); /* 轻微放大，不超出容器 */
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-caption {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* 音乐播放器 - 优化播放体验（纯文本按钮） */
+        .music-player {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .music-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: var(--primary-color);
+        }
+
+        .music-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: rotate 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-player.playing .music-cover img {
+            animation-play-state: running;
+        }
+
+        .music-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .music-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .music-artist {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* 音频状态提示 */
+        .audio-status {
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* 修复按钮样式 - 改用纯文本，移除字体图标依赖 */
+        .music-btn {
+            background: var(--primary-color);
+            border: none;
+            width: 80px;
+            height: 40px;
+            border-radius: 20px; /* 圆角矩形，更易读 */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .music-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* 音频进度条样式 */
+        .progress-container {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            transition: width 0.1s linear;
+        }
+
+        /* 留言表单 */
+        .message-form {
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 107, 139, 0.2);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(255, 107, 139, 0.5);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.6);
+            background: linear-gradient(90deg, var(--secondary-color), #ff3838);
+        }
+
+        /* 留言列表 */
+        .messages {
+            margin: 30px 0;
+        }
+
+        .message-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .message-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .message-author {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .message-time {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .message-content {
+            color: #eee;
+            line-height: 1.6;
+            padding: 10px 0;
+        }
+
+        /* 空状态提示 */
+        .empty-state {
+            text-align: center;
+            padding: 50px 0;
+            color: #888;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: rgba(255, 107, 139, 0.25);
+        }
+
+        /* 页脚 */
+        footer {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content p {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 动画定义 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 模态框 - 图片预览 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            object-fit: contain; /* 预览图也完全显示 */
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .banner {
+                height: 350px;
+            }
+            .banner-title h1 {
+                font-size: 3rem;
+            }
+            .banner-title p {
+                font-size: 1.2rem;
+            }
+            .card {
+                padding: 20px;
+            }
+            .card-title {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .music-player {
+                flex-direction: column;
+                text-align: center;
+            }
+            .music-controls {
+                justify-content: center;
+            }
+            /* 移动端画廊改为1列，保证图片显示完整 */
+            .gallery {
+                grid-template-columns: 1fr !important;
+            }
+            .gallery-item {
+                height: 300px !important;
+            }
+            .character-img img {
+                height: 300px;
+            }
+            /* 移动端按钮适配 */
+            .music-btn {
+                width: 60px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-title h1 {
+                font-size: 2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .gallery-item {
+                height: 250px !important;
+            }
+            .character-img img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span style="color: var(--primary-color); font-size: 1.8rem;">❤️</span>
+                <h2>02 专属空间</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#intro">角色介绍</a>
+                <a href="#quotes">经典语录</a>
+                <a href="#gallery">主题画廊</a>
+                <a href="#music">主题音乐</a>
+                <a href="#message">留言互动</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 顶部Banner -->
+    <div class="banner">
+        <div class="banner-title">
+            <h1>02 <span style="color: var(--primary-color);">❤️</span></h1>
+            <p>Darling in the FRANXX - 我的羽翼只为你展开</p>
+        </div>
+    </div>
+
+    <!-- 主要内容容器 -->
+    <div class="container">
+        <!-- 角色介绍 -->
+        <section id="intro" class="card">
+            <h2 class="card-title">❤️ 02 角色介绍</h2>
+            <div class="character-intro">
+                <div class="character-img">
+                    <img src="20200808204338_8irmW.jpeg" alt="02角色形象">
+                </div>
+                <div class="character-info">
+                    <p>零二（ゼロツー / 02）是《DARLING in the FRANXX》的女主角，本名Code:002，是长着红色角的神秘少女。她是APE直属特殊亲卫队「9's」的精英，拥有超高的驾驶FRANXX的能力，但也因其非人般的强大而被称为「搭档杀手」。</p>
+                    <p>02有着鲜明的外表特征：红色的角、绿宝石般的眼眸、粉色的头发和姣好的身材。她的性格直率、热情、不羁，对广（Hiro）有着特殊的执念，称他为自己的「Darling」。</p>
+                    <p>她的真实身份是叫龙公主与人类的混血儿，身体具有叫龙的特征，寿命也比普通人类长得多。她一直在寻找能够真正接纳她、与她并肩作战的「Darling」。</p>
+                    
+                    <div class="character-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">代号</div>
+                            <div class="stat-value">002</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">种族</div>
+                            <div class="stat-value">人类+叫龙</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">搭档</div>
+                            <div class="stat-value">广 (Hiro)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">驾驶机型</div>
+                            <div class="stat-value">鹤望兰号</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">性格</div>
+                            <div class="stat-value">热情/直率/执着</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">代表色</div>
+                            <div class="stat-value">红色/粉色</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经典语录 -->
+        <section id="quotes" class="card">
+            <h2 class="card-title">❤️ 02 经典语录</h2>
+            <div class="quotes-container">
+                <div class="quote-card">
+                    <p class="quote-text">如果你是我的Darling的话，就不会死的，绝对不会。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">我只想和Darling一起，一直一直在一起。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">人类什么的，就算变成怪物，只要能和Darling在一起就好。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">我的羽翼，只为你而展开。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">Darling，和我一起去看外面的世界吧。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+                <div class="quote-card">
+                    <p class="quote-text">不管你变成什么样子，不管你在哪里，我都会找到你。</p>
+                    <span class="quote-mark">"</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图片画廊 -->
+        <section id="gallery" class="card">
+            <h2 class="card-title">❤️ 02 主题画廊</h2>
+            <div class="gallery">
+                <div class="gallery-item" data-img="OIP-C.webp">
+                    <img src="OIP-C.webp" alt="02主题图片1" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">02专属图片</div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-img="20210511231637_bb40e.jpg">
+                    <img src="20210511231637_bb40e.jpg" alt="02主题图片2" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-caption">02战斗姿态</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 音乐播放器 -->
+        <section id="music" class="card">
+            <h2 class="card-title">❤️ 02 主题音乐</h2>
+            <div class="music-player" id="musicPlayer">
+                <div class="music-cover">
+                    <!-- 替换为指定的封面图片 -->
+                    <img src="屏幕截图 2026-01-04 120830.png" alt="音乐封面">
+                </div>
+                <div class="music-info">
+                    <div class="music-title" id="musicTitle">KISS OF DEATH (TV size)</div>
+                    <div class="music-artist" id="musicArtist">中島美嘉</div>
+                </div>
+                <div class="music-controls">
+                    <button class="music-btn prev-btn" id="prevBtn">上一曲</button>
+                    <button class="music-btn play-btn" id="playBtn">播放</button>
+                    <button class="music-btn next-btn" id="nextBtn">下一曲</button>
+                </div>
+                <!-- 音频标签 -->
+                <audio id="audioPlayer" preload="metadata">
+                    <source src="" type="audio/mpeg">
+                    您的浏览器不支持音频播放
+                
+            </div>
+            <!-- 音频状态提示 -->
+            <div class="audio-status" id="audioStatus">正在加载音频...</div>
+            <!-- 音频进度条 -->
+            <div class="progress-container">
+                <div class="time-display">
+                    <span id="currentTime">00:00</span>
+                    <span id="totalTime">00:00</span>
+                </div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 留言互动 -->
+        <section id="message" class="card message-form">
+            <h2 class="card-title">❤️ 留下你的心声</h2>
+            <form id="messageForm">
+                <div class="form-group">
+                    <label for="nickname">昵称 (匿名也可以)</label>
+                    <input type="text" id="nickname" placeholder="输入你的昵称，例如：Darling" required>
+                </div>
+                <div class="form-group">
+                    <label for="content">留言内容</label>
+                    <textarea id="content" placeholder="想对02说些什么呢？分享你对02的喜爱，或者留下想对她说的话..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn"><i></i> 发送留言</button>
+            </form>
+            <!-- 留言列表 -->
+            <section class="messages" id="messagesList">
+                <div class="empty-state" id="emptyState">
+                    <h3>还没有任何留言</h3>
+                    <p>快来成为第一个留言的人吧 💖</p>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <!-- 图片预览模态框 -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="大图预览">
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: var(--primary-color); margin-bottom: 15px;">02 ❤️ Darling</h3>
+            <p>「DARLING in the FRANXX」02 主题粉丝站 | 永远的Darling</p>
+            <div class="social-links">
+                <a href="#"><i></i> GitHub</a>
+                <a href="#"><i></i> Twitter</a>
+                <a href="#"><i></i> Instagram</a>
+                <a href="#"><i></i> Bilibili</a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem;">© 2025 02专属空间 - 仅用于粉丝交流</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 留言功能
+            const messageForm = document.getElementById('messageForm');
+            const messagesList = document.getElementById('messagesList');
+            const emptyState = document.getElementById('emptyState');
+            const nicknameInput = document.getElementById('nickname');
+            const contentInput = document.getElementById('content');
+
+            let messages = JSON.parse(localStorage.getItem('02Messages')) || [];
+            renderMessages();
+
+            messageForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const nickname = nicknameInput.value.trim();
+                const content = contentInput.value.trim();
+                
+                if (!nickname || !content) {
+                    alert('昵称和留言内容都不能为空哦！');
+                    return;
+                }
+                
+                const newMessage = {
+                    id: Date.now(),
+                    nickname: nickname,
+                    content: content,
+                    time: new Date().toLocaleString()
+                };
+                
+                messages.unshift(newMessage);
+                localStorage.setItem('02Messages', JSON.stringify(messages));
+                renderMessages();
+                messageForm.reset();
+                
+                const submitBtn = this.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '发送成功';
+                submitBtn.style.background = 'linear-gradient(90deg, #2ed573, #10ac84)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.background = 'linear-gradient(90deg, var(--primary-color), var(--secondary-color))';
+                }, 2000);
+                
+                messagesList.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            function renderMessages() {
+                if (messages.length === 0) {
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                
+                emptyState.style.display = 'none';
+                messagesList.innerHTML = '';
+                
+                messages.forEach((message, index) => {
+                    const delay = index * 0.1 + 's';
+                    const messageItem = document.createElement('div');
+                    messageItem.className = 'message-item';
+                    messageItem.style.animationDelay = delay;
+                    
+                    messageItem.innerHTML = `
+                        <div class="message-header">
+                            <div class="message-author">${message.nickname}</div>
+                            <div class="message-time">${message.time}</div>
+                        </div>
+                        <div class="message-content">${message.content}</div>
+                    `;
+                    
+                    messagesList.appendChild(messageItem);
+                });
+            }
+
+            // 图片画廊预览
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgUrl = this.getAttribute('data-img');
+                    modalImage.src = imgUrl;
+                    imageModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            closeModal.addEventListener('click', function() {
+                imageModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            imageModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    imageModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ========== 音乐播放器核心逻辑（已整合指定音频） ==========
+            const musicPlayer = document.getElementById('musicPlayer');
+            const playBtn = document.getElementById('playBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const progressBar = document.getElementById('progressBar');
+            const progress = document.getElementById('progress');
+            const currentTimeEl = document.getElementById('currentTime');
+            const totalTimeEl = document.getElementById('totalTime');
+            const musicTitle = document.getElementById('musicTitle');
+            const musicArtist = document.getElementById('musicArtist');
+            const audioStatus = document.getElementById('audioStatus');
+
+            // 整合指定的酷狗音频文件路径（关键修改）
+            const audioList = [
+                {
+                    title: "KISS OF DEATH (TV size)",
+                    artist: "中島美嘉",
+                    // 路径转换：Windows的\改为网页通用的/，保留原文件名
+                    src: "./music/中島美嘉 - KISS OF DEATH (TV size).mp3"
+                },
+                {
+                    title: "Torikago",
+                    artist: "XX:me",
+                    // 第二首可替换为你下载的其他歌曲路径
+                    src: "./music/Torikago.mp3"
+                }
+            ];
+            let currentAudioIndex = 0;
+
+            // 初始化音频
+            function initAudio(index) {
+                // 更新状态提示
+                audioStatus.textContent = `正在加载: ${audioList[index].title}`;
+                
+                // 停止当前播放
+                if (!audioPlayer.paused) {
+                    audioPlayer.pause();
+                    playBtn.textContent = '播放';
+                    musicPlayer.classList.remove('playing');
+                }
+                
+                // 更新音频源和信息
+                audioPlayer.src = audioList[index].src;
+                musicTitle.textContent = audioList[index].title;
+                musicArtist.textContent = audioList[index].artist;
+                
+                // 加载音频元数据
+                audioPlayer.load();
+                
+                // 监听元数据加载完成
+                audioPlayer.addEventListener('loadedmetadata', function() {
+                    totalTimeEl.textContent = formatTime(audioPlayer.duration);
+                    progress.style.width = '0%';
+                    currentTimeEl.textContent = '00:00';
+                    audioStatus.textContent = `已加载: ${audioList[index].title}`;
+                }, { once: true });
+                
+                // 监听音频加载错误
+                audioPlayer.addEventListener('error', function(e) {
+                    console.error('音频加载错误:', e);
+                    audioStatus.textContent = `加载失败: 检查文件路径是否正确`;
+                    alert(`音频加载失败！请检查：
+1. 是否在HTML同级目录创建了music文件夹
+2. music文件夹中是否有「中島美嘉 - KISS OF DEATH (TV size).mp3」文件
+3. 文件名和代码中的路径是否完全一致（包括空格、符号）`);
+                }, { once: true });
+                
+                // 监听音频可以播放
+                audioPlayer.addEventListener('canplay', function() {
+                    audioStatus.textContent = `就绪: ${audioList[index].title}`;
+                }, { once: true });
+            }
+
+            // 格式化时间
+            function formatTime(seconds) {
+                if (isNaN(seconds) || seconds === Infinity) return '00:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            // 播放/暂停切换
+            playBtn.addEventListener('click', function() {
+                if (audioPlayer.paused) {
+                    // 尝试播放音频
+                    audioPlayer.play().then(() => {
+                        playBtn.textContent = '暂停';
+                        musicPlayer.classList.add('playing');
+                        audioStatus.textContent = `正在播放: ${audioList[currentAudioIndex].title}`;
+                    }).catch(err => {
+                        console.error('播放失败:', err);
+                        audioStatus.textContent = '播放失败: 浏览器限制自动播放';
+                        alert('播放失败！请先点击页面任意位置，再尝试播放（浏览器限制自动播放音频）');
+                    });
+                } else {
+                    // 暂停音频
+                    audioPlayer.pause();
+                    playBtn.textContent = '播放';
+                    musicPlayer.classList.remove('playing');
+                    audioStatus.textContent = `已暂停: ${audioList[currentAudioIndex].title}`;
+                }
+            });
+
+            // 上一曲
+            prevBtn.addEventListener('click', function() {
+                currentAudioIndex = (currentAudioIndex - 1 + audioList.length) % audioList.length;
+                initAudio(currentAudioIndex);
+            });
+
+            // 下一曲
+            nextBtn.addEventListener('click', function() {
+                currentAudioIndex = (currentAudioIndex + 1) % audioList.length;
+                initAudio(currentAudioIndex);
+            });
+
+            // 监听播放结束
+            audioPlayer.addEventListener('ended', function() {
+                currentAudioIndex = (currentAudioIndex + 1) % audioList.length;
+                initAudio(currentAudioIndex);
+                // 自动播放下一曲
+                audioPlayer.play().then(() => {
+                    playBtn.textContent = '暂停';
+                    musicPlayer.classList.add('playing');
+                }).catch(err => {
+                    playBtn.textContent = '播放';
+                    musicPlayer.classList.remove('playing');
+                });
+            });
+
+            // 更新播放进度
+            audioPlayer.addEventListener('timeupdate', function() {
+                if (!isNaN(audioPlayer.duration)) {
+                    const progressPercent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                    progress.style.width = `${progressPercent}%`;
+                    currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                }
+            });
+
+            // 点击进度条调整播放位置
+            progressBar.addEventListener('click', function(e) {
+                const progressWidth = progressBar.clientWidth;
+                const clickX = e.offsetX;
+                const playTime = (clickX / progressWidth) * audioPlayer.duration;
+                audioPlayer.currentTime = playTime;
+            });
+
+            // 初始化第一首音频
+            initAudio(currentAudioIndex);
+
+            // 页面加载动画
+            const fadeElements = document.querySelectorAll('.card');
+            fadeElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 + index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
